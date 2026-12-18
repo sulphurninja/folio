@@ -18,6 +18,7 @@ import {
   Check,
 } from "lucide-react";
 import { CoverLoader } from "@/components/reader/CoverLoader";
+import { CaptureGuard } from "@/components/reader/CaptureGuard";
 import { thumbUrl } from "@/lib/utils";
 import type { PublicMagazine } from "@/lib/queries";
 
@@ -257,7 +258,8 @@ export function Flipbook({ magazine }: Props) {
   }
 
   return (
-    <div ref={stageRef} className="relative flex h-dvh flex-col overflow-hidden bg-stage">
+    <div ref={stageRef} data-reader className="relative flex h-dvh select-none flex-col overflow-hidden bg-stage">
+      <CaptureGuard />
       {!ready ? (
         <CoverLoader
           cover={magazine.coverImage || urls[0]}

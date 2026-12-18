@@ -1,5 +1,6 @@
 "use client";
 
+import { CaptureGuard } from "@/components/reader/CaptureGuard";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { PageFlip } from "page-flip";
 import {
@@ -374,7 +375,8 @@ export function HtmlFlipbook({ children, title, toc = [], tone, pdfHref }: Props
     : [];
 
   return (
-    <div ref={stageRef} className="relative flex h-dvh select-none flex-col overflow-hidden bg-stage">
+    <div ref={stageRef} data-reader className="relative flex h-dvh select-none flex-col overflow-hidden bg-stage">
+      <CaptureGuard />
       {!ready ? (
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center bg-stage">
           <p className="kicker">Opening the issue</p>
